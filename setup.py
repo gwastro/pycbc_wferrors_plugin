@@ -28,6 +28,7 @@ setup(
         'wheel',
     ],
     install_requires=['pycbc'],
+    python_requires='>=3.11',  # pycbc 2.12
     py_modules=['wferrors'],
     entry_points={
         "pycbc.waveform.fd": [
@@ -37,10 +38,10 @@ setup(
     },
     classifiers=[
         'Programming Language :: Python',
-        'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3.11',
         'Programming Language :: Python :: 3.12',
         'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
         'Intended Audience :: Science/Research',
         'Natural Language :: English',
         'Topic :: Scientific/Engineering',
