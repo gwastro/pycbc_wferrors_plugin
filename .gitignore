@@ -3,7 +3,7 @@
 build/*
 __pycache__
 pycbc_wferrors.egg-info
-_pycbc_wferrors_version.py
+src/pycbc_wferrors/_version.py
 
 # -- Documentation
 docs/_build/

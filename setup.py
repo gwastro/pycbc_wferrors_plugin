@@ -6,7 +6,7 @@ from setuptools import Extension, setup, Command
 from setuptools import find_packages
 
 version_config = {
-    'version_file': '_pycbc_wferrors_version.py',
+    'version_file': 'src/pycbc_wferrors/_version.py',
     'version_scheme': 'no-guess-dev',
     'local_scheme': 'dirty-tag',
     'fallback_version': '0.1.0',
@@ -29,11 +29,12 @@ setup(
     ],
     install_requires=['pycbc'],
     python_requires='>=3.11',  # pycbc 2.12
-    py_modules=['wferrors'],
+    packages=find_packages('src'),
+    package_dir={'': 'src'},
     entry_points={
         "pycbc.waveform.fd": [
-            "wferrors = wferrors:amplitude_phase_modification_fd",
-            "wferrors_2p = wferrors:amplitude_phase_modification_both_polarization_fd",
+            "wferrors = pycbc_wferrors.wferrors:amplitude_phase_modification_fd",
+            "wferrors_2p = pycbc_wferrors.wferrors:amplitude_phase_modification_both_polarization_fd",
         ]
     },
     classifiers=[
