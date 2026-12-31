@@ -8,16 +8,20 @@ phase, while the other uses relative errors in phase. Both parametrization uses 
 in Amplitude. The description of these parametrizations can be found in the companion paper: [arXiv:2502.17400](https://arxiv.org/abs/2502.17400)
 
 
-To see how it can be used, please refer to the [examples](examples) folder. It
-contains a folder [notebooks](examples/notebooks) which contains an example notebook.
-Another folder [config_files](examples/config_files) contains the example configuration 
+To see how it can be used, please refer to the [examples](https://github.com/gwastro/pycbc_wferrors_plugin/tree/master/examples) folder. It
+contains a folder [notebooks](https://github.com/gwastro/pycbc_wferrors_plugin/tree/master/examples/notebooks) which contains an example notebook.
+Another folder [config_files](https://github.com/gwastro/pycbc_wferrors_plugin/tree/master/examples/config_files) contains the example configuration 
 files for the PE runs with PyCBC Inference. 
 
 ## Installation
 To see example of PyCBC waveform plugin, you can refer to [PyCBC Inference #9](https://github.com/gwastro/PyCBC-Tutorials/blob/master/tutorial/inference_9_AddingCustomModels.ipynb)
 in [PyCBC Tutorials repository](https://github.com/gwastro/PyCBC-Tutorials/tree/master).
 
-The WF-Error plugin can be installed by running either one of
+The WF-Error plugin can be installed from PyPI,
+```bash
+pip install pycbc-wferrors
+```
+or, for the latest version, by running either one of
 ```bash
 pip install git+https://github.com/gwastro/pycbc_wferrors_plugin.git
 ```
