@@ -27,7 +27,6 @@ This package provides a plugin for pycbc to incorporate uncertainty parameters
 in waveform models of gravitational waves from the compact binary mergers.
 """
 
-
 import numpy as np
 from scipy.interpolate import CubicSpline
 
@@ -41,6 +40,7 @@ from pycbc import pnutils
 # =========================================================
 # Helper: smooth taper function
 # =========================================================
+
 
 def make_tapered_spline(x_nodes, y_nodes, taper_frac=0.05):
     x = np.asarray(x_nodes, dtype=float)
@@ -83,7 +83,6 @@ def make_tapered_spline(x_nodes, y_nodes, taper_frac=0.05):
         return vals
 
     return callable_spline
-
 
 
 class WFModifierFD(object):
@@ -176,7 +175,7 @@ class WFModifierFD(object):
         cfg = self.cfg
         self.modtype = "cubic_spline_nodes"
 
-        f_lo = (cfg.get("f_lower_wferror", cfg["f_lower"]))
+        f_lo = cfg.get("f_lower_wferror", cfg["f_lower"])
         f_hi = cfg["f_high_wferror"]
 
         n = int(cfg["n_nodes_wferror"])
@@ -238,7 +237,9 @@ class WFModifierFD(object):
         # Phase modification
         # -----------------------------------------
         ph_base_plus = waveform.phase_from_frequencyseries(hp, remove_start_phase=False)
-        ph_base_cross = waveform.phase_from_frequencyseries(hc, remove_start_phase=False)
+        ph_base_cross = waveform.phase_from_frequencyseries(
+            hc, remove_start_phase=False
+        )
 
         dphi_p = self.delta_phase_plus(freqs_p)
         dphi_c = self.delta_phase_cross(freqs_c)
@@ -259,7 +260,6 @@ class WFModifierFD(object):
         hc.data = amp_cross * np.exp(1j * ph_cross)
 
         return hp, hc
-
 
 
 # ================================================================
@@ -291,7 +291,6 @@ def amplitude_phase_modification_fd(**kwds):
     return modifier.apply(hp, hc)
 
 
-
 def amplitude_phase_modification_both_polarization_fd(**kwds):
     """
     PyCBC entry point for the waveform plugin.
@@ -311,7 +310,7 @@ def amplitude_phase_modification_both_polarization_fd(**kwds):
     else:
         hp, hc = waveform.get_fd_waveform(wf_params)
 
-    kwds['two_polarizations']=True
+    kwds['two_polarizations'] = True
     # Modifier must be rebuilt each call
     modifier = WFModifierFD(kwds)
 
@@ -319,10 +318,10 @@ def amplitude_phase_modification_both_polarization_fd(**kwds):
     return modifier.apply(hp, hc)
 
 
-
-#------------------------------------------
+# ------------------------------------------
 # This is a hack for NRSur model support
-#-----------------------------------------
+# -----------------------------------------
+
 
 def get_fd_waveform_from_td(params):
     """
@@ -392,10 +391,10 @@ def get_fd_waveform_from_td(params):
         delta_t = 1.0 / 2048.0
     else:
         delta_t = 0.5 / pnutils.nearest_larger_binary_number(f_end)
-    #try:
+    # try:
     #    f_end = waveform.get_waveform_end_frequency(**work_params)
     #    delta_t = 0.5 / pnutils.nearest_larger_binary_number(f_end)
-    #except (AttributeError, ValueError):
+    # except (AttributeError, ValueError):
     #    delta_t = 1.0 / 2048.0
 
     work_params["delta_t"] = delta_t
@@ -450,4 +449,3 @@ def get_fd_waveform_from_td(params):
     hc_fd.data[mask] = 0.0
 
     return hp_fd, hc_fd
-
