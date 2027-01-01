@@ -1,5 +1,11 @@
 # pycbc_wferrors_plugin
 
+[![tests](https://github.com/gwastro/pycbc_wferrors_plugin/actions/workflows/tests.yml/badge.svg?branch=master)](https://github.com/gwastro/pycbc_wferrors_plugin/actions/workflows/tests.yml)
+[![PyPI](https://img.shields.io/pypi/v/pycbc-wferrors)](https://pypi.org/project/pycbc-wferrors/)
+[![Python versions](https://img.shields.io/pypi/pyversions/pycbc-wferrors)](https://pypi.org/project/pycbc-wferrors/)
+[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)](https://github.com/gwastro/pycbc_wferrors_plugin/blob/master/LICENSE)
+[![arXiv](https://img.shields.io/badge/arXiv-2502.17400-b31b1b)](https://arxiv.org/abs/2502.17400)
+
 Plugin for PyCBC to incorporate systematic errors in gravitational waveforms models.
 This plugin can be used with any waveform model which can be called with 
 [pycbc-waveform](https://pycbc.org/pycbc/latest/html/waveform.html) 
