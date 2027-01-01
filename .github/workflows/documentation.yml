@@ -6,8 +6,7 @@ name: documentation
 on:
   push:
     branches:
-    #   - master  # We ran on other branches in case a pull request is made, see below
-      - '*'  # Just for this PR with testing
+      - '*'  # Build on all branches, but only deploy from master (see below)
   pull_request:
     branches:
       - '*'  # Adjust as needed for which branches should trigger on PR
@@ -29,7 +28,7 @@ jobs:
 
     strategy:
         matrix:
-          python-version: ['3.11', '3.12', '3.13', '3.14']  # Test against multiple Python versions
+          python-version: ['3.13']  # One is enough for the docs
 
     steps:
       - uses: actions/checkout@v4
@@ -48,9 +47,7 @@ jobs:
           sphinx-build docs _build
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
-        if: ${{ matrix.python-version == '3.10' && github.event_name == 'push'}}
-        # if: ${{ matrix.python-version == '3.10' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        # TODO: put this back before merge
+        if: ${{ matrix.python-version == '3.13' && github.event_name == 'push' && github.ref == 'refs/heads/master' }}
         with:
           publish_branch: gh-pages
           github_token: ${{ secrets.GITHUB_TOKEN }}
