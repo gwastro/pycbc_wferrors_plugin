@@ -2,7 +2,9 @@
 .eggs/*
 build/*
 __pycache__
-pycbc_wferrors.egg-info
+dist/
+*.egg-info/
+.pytest_cache/
 src/pycbc_wferrors/_version.py
 
 # -- Documentation

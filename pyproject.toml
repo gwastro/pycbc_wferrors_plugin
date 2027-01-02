@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=77", "setuptools_scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pycbc-wferrors"
+dynamic = ["version"]
+description = "PyCBC waveform plugin for waveform errors in amplitude and phase"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "The PyCBC team", email = "sumit.kumar@aei.mpg.de" }]
+keywords = ["pycbc", "signal processing", "gravitational waves", "waveform systematics"]
+classifiers = [
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: English",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Astronomy",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+requires-python = ">=3.11"  # pycbc 2.12
+dependencies = ["pycbc", "numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+dev = [
+    # -- Documentation
+    "sphinx",
+    "sphinx-rtd-theme",
+    "m2r2",  # Advantage: nbsphinx wants same mistune version
+    "docutils>=0.18.1,<0.21",  # Prevent bug in m2r2
+    # "sphinx_mdinclude",  # Either this or m2r2, not both. have different compatibility
+    "nbsphinx",
+    "nbsphinx-link",
+    "lxml_html_clean",  # Needed by nbsphinx
+]
+
+[project.urls]
+Repository = "https://github.com/gwastro/pycbc_wferrors_plugin"
+Paper = "https://arxiv.org/abs/2502.17400"
+
+[project.entry-points."pycbc.waveform.fd"]
+wferrors = "pycbc_wferrors.wferrors:amplitude_phase_modification_fd"
+wferrors_2p = "pycbc_wferrors.wferrors:amplitude_phase_modification_both_polarization_fd"
+
+[tool.setuptools_scm]
+version_file = "src/pycbc_wferrors/_version.py"
+version_scheme = "no-guess-dev"
+local_scheme = "dirty-tag"
+fallback_version = "0.1.0"
